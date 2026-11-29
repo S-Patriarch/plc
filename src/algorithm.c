@@ -485,3 +485,41 @@ p_shuffle(int *a, int n) P_NOEXCEPT
         }
 }
 
+ptrdiff_t 
+p_bitap_fuzzy(char const *text, char const *pattern, size_t k) P_NOEXCEPT
+{
+        size_t m = strlen(pattern);
+        if (m == 0 || m > 64 || k > 64)
+                return(-1);
+
+        uint64_t mask[256] = {0};
+        for (size_t j = 0; j < m; j++)
+                mask[(unsigned char)pattern[j]] |= (uint64_t)1 << j;
+
+        uint64_t R[65];
+        for (size_t d = 0; d <= k; d++)
+                R[d] = d >= 64 ? ~(uint64_t)0 : (((uint64_t)1 << d) - 1);
+
+        uint64_t match_bit = (uint64_t)1 << (m - 1);
+
+        for (size_t i = 0; text[i] != '\0'; i++) {
+                uint64_t M = mask[(unsigned char)text[i]];
+                uint64_t prev = R[0];
+                R[0] = ((R[0] << 1) | 1) & M;
+
+                for (size_t d = 1; d <= k; d++) {
+                        uint64_t cur = R[d];
+                        R[d] = (((cur << 1) | 1) & M)
+                             | (prev << 1)
+                             | prev
+                             | ((R[d - 1] << 1) | 1);
+                        prev = cur;
+                }
+
+                if (R[k] & match_bit)
+                        return((ptrdiff_t)i);
+        }
+
+        return(-1);
+}
+
