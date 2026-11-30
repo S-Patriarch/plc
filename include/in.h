@@ -34,6 +34,9 @@ P_BEGIN_DECLS
 /* Клиенты и серверы протокола дейтаграмм домена Unix.  */
 #define P_UNIXXDG_PATH  "tmp/unix.dg"
 
+/* Количество обслуживаемых клиентов.  */
+#define P_LISTENQ       1024
+
 P_END_DECLS
 
 #endif /* in.h  */
