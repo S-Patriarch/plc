@@ -523,3 +523,21 @@ p_bitap_fuzzy(char const *text, char const *pattern, size_t k) P_NOEXCEPT
         return(-1);
 }
 
+float 
+p_rsqrt(float number) P_NOEXCEPT
+{
+        long i = 0;;
+        float x2 = 0.0F, y = 0.0F;
+        float const threehalfs = 1.5F;
+
+        x2 = number * 0.5F;
+        y  = number;
+        i  = *(long *)&y;                       /* грязный хак на уровне битов  */
+        i  = 0x5F3759DF - (i >> 1);             /* какого черта?  */
+        y  = *(float *)&i;
+        y  = y * (threehalfs - (x2 * y * y));   /* 1-я итерация  */
+        y  = y * (threehalfs - (x2 * y * y));   /* 2-я итерация  */
+
+        return(y);
+}
+
