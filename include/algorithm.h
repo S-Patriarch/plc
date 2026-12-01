@@ -231,6 +231,9 @@ extern void p_shuffle (int *a, int n) P_NOEXCEPT;
 extern ptrdiff_t p_bitap_fuzzy (char const *text, char const *pattern,
                                 size_t k) P_NOEXCEPT;
 
+/* Вычисляет обратный квадратный корень.  */
+extern float p_rsqrt (float number) P_NOEXCEPT;
+
 P_END_DECLS
 
 #endif /* algorithm.h  */
