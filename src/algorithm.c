@@ -465,6 +465,20 @@ p_swap_int(int *a, int *b) P_NOEXCEPT
         }
 }
 
+int
+p_add_int(int a, int b) P_NOEXCEPT
+{
+        int carry = 0;
+
+        while (b) {
+                carry = a & b;
+                a = a ^ b;
+                b = carry << 1;
+        }
+
+        return(a);
+}
+
 void 
 p_minsky(int *x, int *y) P_NOEXCEPT
 {
