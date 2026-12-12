@@ -398,3 +398,21 @@ p_ahf1(unsigned char *s, size_t len) P_NOEXCEPT
         return(hash);
 }
 
+unsigned long 
+p_oaat(char *key, unsigned long len, unsigned long bits) P_NOEXCEPT
+{
+        unsigned long hash, i;
+
+        for (hash = 0, i = 0; i < len; i++) {
+                hash += key[i];
+                hash += (hash << 10);
+                hash ^= (hash >> 6);
+        }
+
+        hash += (hash << 3);
+        hash ^= (hash >> 11);
+        hash += (hash << 15);
+
+        return(hash & P_HASHMASK(bits));
+}
+
