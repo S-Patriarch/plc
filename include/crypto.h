@@ -159,6 +159,21 @@ extern unsigned int p_avalanche (unsigned int h) P_NOEXCEPT;
    формируя 32-битный хеш.  */
 extern uint32_t p_ahf1 (unsigned char *s, size_t len) P_NOEXCEPT;
 
+/* Макросы для p_oaat.  */
+#define P_HASHSIZE(n)   ((unsigned long)1 << (n))
+#define P_HASHMASK(n)   (P_HASHSIZE(n) - 1)
+
+/* Хеш-функция.
+   key  - данные, которые нужно хешировать
+   len  - длина этих данных
+   bits - количество бит, которому должен быть равен итоговый хеш-код
+   Возвращает хеш-код.
+   Использование:
+        // 2^17 = 131072 - максимальное значение хеш-кода
+        unsigned long code = oaat((char *)key, sizeof(key), 17);  */
+extern unsigned long p_oaat (char *key, unsigned long len, unsigned long bits)
+        P_NOEXCEPT;
+
 P_END_DECLS
 
 #endif /* crypto.h  */
