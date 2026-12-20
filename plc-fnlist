@@ -81,6 +81,49 @@ bitset.h
 
 conio.h
 
+        P_CR 
+        P_CBR
+        P_CD 
+        P_CI 
+        P_CU 
+        P_CBL
+        P_CRV
+        P_CH 
+        P_CCO
+        P_CFDEF 
+        P_CFBLA 
+        P_CFR   
+        P_CFG   
+        P_CFY   
+        P_CFBLU 
+        P_CFM   
+        P_CFC   
+        P_CFLG  
+        P_CFDG  
+        P_CFLR  
+        P_CFLGR 
+        P_CFLY  
+        P_CFLBLU
+        P_CFLM  
+        P_CFLC  
+        P_CFW   
+        P_CBDEF 
+        P_CBBLA 
+        P_CBR   
+        P_CBG   
+        P_CBY   
+        P_CBBLU 
+        P_CBM   
+        P_CBC   
+        P_CBLG  
+        P_CBDG  
+        P_CBLR  
+        P_CBLGR 
+        P_CBLY  
+        P_CBLBLU
+        P_CBLM  
+        P_CBLC  
+        P_CBW   
         p_conio_init             - инициализация структур и ...
         p_setrow                 - установка координаты y
         p_setcol                 - установка координаты x
