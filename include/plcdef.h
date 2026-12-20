@@ -38,7 +38,7 @@ P_BEGIN_DECLS
 
 #define P_SEP           ':'
 #define P_SPACE         ' '
-#define P_NEWLINE       '\n'
+#define P_NL            '\n'
 
 #define P_BUFSIZ_1      (1)
 #define P_BUFSIZ_2      (2)
