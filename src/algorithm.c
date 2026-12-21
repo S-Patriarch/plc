@@ -555,3 +555,26 @@ p_rsqrt(float number) P_NOEXCEPT
         return(y);
 }
 
+unsigned long 
+p_sqrt_int(unsigned long x) P_NOEXCEPT
+{
+        unsigned long b, m, y = 0;
+
+        if (x <= 1)
+                return(x);
+
+        m = 1UL << (p_fls(x) & ~1UL);
+        while (m != 0) {
+                b = y + m;
+                y >>= 1;
+
+                if (x >= b) {
+                        x -= b;
+                        y += m;
+                }
+                m >>= 2;
+        }
+
+        return(y);
+}
+
