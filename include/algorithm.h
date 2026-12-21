@@ -56,6 +56,13 @@ p_ffs(unsigned long word) P_NOEXCEPT
         return(num);
 }
 
+/* Поиск старшего установленного бита в слове.  */
+static inline unsigned long
+p_fls(unsigned long x) P_NOEXCEPT
+{
+        return((sizeof(x) * 8) - 1 - __builtin_clzl(x));
+}
+
 /* Преобразование 2-ного числа в 10-ное.  */
 extern int p_bintodec (long long bin_number) P_NOEXCEPT;
 
@@ -240,6 +247,11 @@ extern ptrdiff_t p_bitap_fuzzy (char const *text, char const *pattern,
 
 /* Вычисляет обратный квадратный корень.  */
 extern float p_rsqrt (float number) P_NOEXCEPT;
+
+/* Вычисляет целочисленный квадратный корень.
+   Алгоритм Гая Стиля вычисляет целочисленный квадратный корень без
+   операций с плавающей точкой.  */
+extern unsigned long p_sqrt_int (unsigned long x) P_NOEXCEPT;
 
 P_END_DECLS
 
