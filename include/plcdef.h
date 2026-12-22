@@ -32,13 +32,15 @@ P_BEGIN_DECLS
 #define P_FALSE         0
 #define P_TRUE          1
 
-#define P_ESC           '\033' 
-#define P_VTAB          '\013'
 #define P_BELL          '\007'
-
-#define P_SEP           ':'
-#define P_SPACE         ' '
+#define P_ESC           '\033' 
+#define P_VT            '\013'
+#define P_GT            '\t'
 #define P_NL            '\n'
+#define P_CR            '\r'
+
+#define P_SP            ' '
+#define P_SE            ':'
 
 #define P_BUFSIZ_1      (1)
 #define P_BUFSIZ_2      (2)
