@@ -350,6 +350,7 @@ plcdef.h
         p_unlikely
         P_WARN_printf
         P_WARN_ON                        - вывод сообщения о предупреждении
+        P_DIV_ROUND_CLOSEST              - определяет, является ли тип знаковым или беззнаковым
         p_sigfunc                        - обработчик сигналов
 
 regexp.h
