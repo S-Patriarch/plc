@@ -416,3 +416,19 @@ p_oaat(char *key, unsigned long len, unsigned long bits) P_NOEXCEPT
         return(hash & P_HASHMASK(bits));
 }
 
+uint32_t
+p_flatcher32(uint16_t const *data, size_t len) P_NOEXCEPT
+{
+        uint32_t s1 = 0xffff, s2 = 0xffff;
+        while (len) {
+                size_t t = len > 360 ? 360 : len;
+                len -= t;
+                do { s1 += *data++; s2 += s1; } while (--t);
+                s1 = (s1 & 0xffff) + (s1 >> 16);
+                s2 = (s2 & 0xffff) + (s2 >> 16);
+        }
+        s1 = (s1 & 0xffff) + (s1 >> 16);
+        s2 = (s2 & 0xffff) + (s2 >> 16);
+        return((s2 << 16) | s1);
+}
+
