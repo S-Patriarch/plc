@@ -174,6 +174,16 @@ extern uint32_t p_ahf1 (unsigned char *s, size_t len) P_NOEXCEPT;
 extern unsigned long p_oaat (char *key, unsigned long len, unsigned long bits)
         P_NOEXCEPT;
 
+/* Контрольная сумма Флетчера.
+   Использование:
+        uint32_t expected = 0xABCD1234;
+        uint32_t actual = p_flatcher32(data, len);
+        if (actual == expected)
+                printf("Данные корректны\n");
+        else
+                printf("Ошибка целостности\n");  */
+extern uint32_t p_flatcher32 (uint16_t const *data, size_t len) P_NOEXCEPT;
+
 P_END_DECLS
 
 #endif /* crypto.h  */
